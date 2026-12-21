@@ -262,9 +262,14 @@
             </div>
 
             <div class="canvas-stage canvas-stage-sky">
-              <canvas id="zone-canvas" width="600" height="390" aria-label="交互式空间区域方形与球形 3D 线框模拟画布"></canvas>
-              <div class="canvas-hud-pill" id="zone-hud-pill" style="--pill-accent:#1D9A5C">BOX · 安全主城 · 免疫爆炸</div>
-              <div class="canvas-callout-pill" id="zone-callout-pill" hidden>护盾拦截 · 免伤害!</div>
+              <canvas id="zone-canvas" width="600" height="390" aria-label="交互式真 3D 空间区域方形与球形及局部光影模拟画布"></canvas>
+              <div class="canvas-hud-pill" id="zone-hud-pill" style="--pill-accent:#1D9A5C">BOX · 安全主城 · 护盾覆盖 1/2 颗 TNT</div>
+              <div class="canvas-callout-pill" id="zone-callout-pill" hidden>框内护盾拦截 · 0 伤害</div>
+              <div class="canvas-callout-pill callout-secondary" id="zone-callout-secondary" hidden>框外未保护 · 炸飞木箱</div>
+              <div class="orbit-bar">
+                <span class="orbit-hint" data-i18n="zones.orbit_hint">真 3D · 拖拽 360° 旋转</span>
+                <button type="button" class="orbit-reset-btn" id="btn-zone-reset-cam" data-i18n="zones.reset_cam">复位视角</button>
+              </div>
             </div>
 
             <div class="control-panel">
@@ -307,7 +312,10 @@
                   <button type="button" class="swatch-dot" data-rgb="#5A8CB4" style="--sw:#5A8CB4" aria-label="冰霜 #5A8CB4"></button>
                   <button type="button" class="swatch-dot" data-rgb="#D97706" style="--sw:#D97706" aria-label="琥珀 #D97706"></button>
                 </div>
-                <code class="hex-chip" id="zone-hex-readout">#754D2B</code>
+                <code class="hex-chip" id="zone-hex-readout">#2D7D5B</code>
+                <label class="custom-color-wrap" title="自由选择 RGB 光色">
+                  <input type="color" id="zone-color-input" value="#2D7D5B" aria-label="自定义 RGB 光色">
+                </label>
               </div>
 
               <div class="synergy-banner" id="zone-synergy-banner" role="status" aria-live="polite">
