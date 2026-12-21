@@ -164,7 +164,7 @@
           <div class="sandbox-card plinth">
             <div class="sandbox-head">
               <div class="sandbox-title-group">
-                <strong data-i18n="collapse.sim_title">交互式高塔坍塌实验台</strong>
+                <strong data-i18n="collapse.sim_title">真 3D 高塔坍塌实验台</strong>
                 <span class="status-pill status-emerald" id="collapse-phase-pill">STANDING · 完整</span>
               </div>
               <div class="sandbox-btns">
@@ -174,7 +174,13 @@
             </div>
 
             <div class="canvas-stage canvas-stage-meadow">
-              <canvas id="collapse-canvas" width="600" height="390" aria-label="交互式高塔坍塌物理模拟画布"></canvas>
+              <canvas id="collapse-canvas" width="600" height="390" aria-label="3D 高塔坍塌模拟" aria-describedby="collapse-callout-pill"></canvas>
+              <div class="canvas-hud-pill" id="collapse-hud-pill">3D · tower_alpha · STANDING</div>
+              <div class="canvas-callout-pill" id="collapse-callout-pill" hidden>待切断：西侧承重柱</div>
+              <div class="orbit-bar">
+                <span class="orbit-hint" data-i18n="zones.orbit_hint">真 3D · 拖拽 360° 旋转</span>
+                <button type="button" class="orbit-reset-btn" id="btn-collapse-reset-cam" data-i18n="zones.reset_cam">复位视角</button>
+              </div>
             </div>
 
             <div class="control-panel">

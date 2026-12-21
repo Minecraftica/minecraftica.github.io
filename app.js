@@ -34,7 +34,7 @@ const I18N = {
     "collapse.heading": "结构物理坍塌互动沙盒",
     "collapse.desc":
       "严格按需启用，不破坏日常生存世界。拖动下方「物理混合光谱」滑条并切断承重柱，直接感受从电影级整体倾倒到强物理碎块飞溅的连续变化。",
-    "collapse.sim_title": "交互式高塔坍塌实验台",
+    "collapse.sim_title": "真 3D 高塔坍塌实验台",
     "collapse.btn_sever": "切断西侧承重柱",
     "collapse.btn_reset": "一键蓝图复原",
     "collapse.blend_label": "物理混合光谱 (physics_blend)",
@@ -136,7 +136,7 @@ const I18N = {
     "collapse.heading": "Interactive Structural Collapse Sandbox",
     "collapse.desc":
       "Strictly opt-in so survival builds stay safe. Drag the Physics Blend spectrum below and sever the west columns to feel the continuum from scripted cinema monoliths to full-physics shattering blocks.",
-    "collapse.sim_title": "Live Voxel Tower Topple Lab",
+    "collapse.sim_title": "3D Tower Topple Lab",
     "collapse.btn_sever": "Sever West Columns",
     "collapse.btn_reset": "Restore Blueprint",
     "collapse.blend_label": "Physics Blend Spectrum (physics_blend)",
@@ -501,55 +501,25 @@ function renderCompatGrid() {
 }
 
 // =========================================================================
-// INTERACTIVE BOOTH 01: STRUCTURAL COLLAPSE VOXEL TOWER SANDBOX (<canvas>)
+// INTERACTIVE BOOTH 01: TRUE 3D STRUCTURAL COLLAPSE SANDBOX
 // =========================================================================
-const collapseSim = {
-  blend: 0.50,
-  phase: "STANDING", // STANDING | WARNING | TOPPLING | RUINS | RESTORING
-  t: 0,
-  blocks: [],
-  dust: [],
-  severed: false,
-};
+import { createCollapseSim3D, collapseBand } from "./collapse-sim-3d.js";
+
+let collapse3d;
 
 function buildTowerBlocks() {
-  const blocks = [];
-  const cols = 6;
-  const rows = 9;
-  const bs = 25;
-  const originX = 152;
-  const groundY = 328;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      // Ground floor: pillars at c=0,1 and c=4,5 (open archway in middle)
-      if (r === 0 && (c === 2 || c === 3)) continue;
-      const isWestPillar = r <= 1 && c <= 1;
-      const isWindow = r > 1 && r < rows - 1 && (c === 1 || c === 4) && r % 2 === 0;
-      const isRoof = r === rows - 1;
-      const hx = originX + c * bs;
-      const hy = groundY - (r + 1) * bs;
-      blocks.push({
-        c, r, bs,
-        hx, hy,
-        x: hx, y: hy,
-        vx: 0, vy: 0,
-        rot: 0, vrot: 0,
-        isWestPillar,
-        kind: isRoof ? "roof" : isWindow ? "glass" : r <= 1 ? "pillar" : "wall",
-        gone: false,
-        chunk: r >= 5 ? 1 : 0, // Upper half can fracture mid-air!
-      });
-    }
-  }
-  collapseSim.blocks = blocks;
-  collapseSim.dust = [];
-  collapseSim.phase = "STANDING";
-  collapseSim.t = 0;
-  collapseSim.severed = false;
-  updateCollapsePhasePill();
+  collapse3d = createCollapseSim3D({
+    canvas: $("#collapse-canvas"),
+    hudPillEl: $("#collapse-hud-pill"),
+    calloutEl: $("#collapse-callout-pill"),
+    resetBtnEl: $("#btn-collapse-reset-cam"),
+    getLang: () => state.lang,
+    onPhaseChange: updateCollapsePhasePill,
+  });
+  window.__mcicaCollapse3d = collapse3d;
 }
 
-function updateCollapsePhasePill() {
+function updateCollapsePhasePill(phase) {
   const pill = $("#collapse-phase-pill");
   if (!pill) return;
   const labels = {
@@ -559,302 +529,34 @@ function updateCollapsePhasePill() {
     RUINS: state.lang === "en" ? "COLLAPSED · Ruins" : "COLLAPSED · 已坍塌",
     RESTORING: state.lang === "en" ? "RESTORING · Blueprint" : "RESTORING · 蓝图复原",
   };
-  pill.textContent = labels[collapseSim.phase] || collapseSim.phase;
+  pill.textContent = labels[phase] || phase;
   pill.className = "status-pill " + (
-    collapseSim.phase === "STANDING" ? "status-emerald"
-      : collapseSim.phase === "RESTORING" ? "status-sky" : "status-amber"
+    phase === "STANDING" ? "status-emerald"
+      : phase === "RESTORING" ? "status-sky" : "status-amber"
   );
 }
 
 function updateCollapseReadout() {
-  const b = collapseSim.blend;
-  const out = $("#blend-readout");
-  const hint = $("#blend-behavior-hint");
-  let bandZh, bandEn, hintZh, hintEn;
-  if (b < 0.25) {
-    bandZh = "纯脚本电影"; bandEn = "Scripted Cinema";
-    hintZh = "整体刚体巨构平滑倾倒，轮廓可控、节奏克制，适合过场剧情与地标定向倒塌。";
-    hintEn = "Smooth rigid-body monolith topple with tightly controlled cinematic framing.";
-  } else if (b < 0.65) {
-    bandZh = "混合写实"; bandEn = "Balanced Hybrid";
-    hintZh = "平衡整体巨构惯性与中空折断碎块，倒塌后生成 90° 可探索废墟与经典碎石堆。";
-    hintEn = "Balances cohesive monolith weight with mid-air flexural fracture and explorable 90° ruins.";
-  } else if (b < 0.85) {
-    bandZh = "重型巨构"; bandEn = "Heavy Monolith";
-    hintZh = "强化冲击惯性与腰部剪切断裂，上下两段分体错位砸地并伴随显著烟尘。";
-    hintEn = "Stronger momentum and waist-level flexural shearing into multi-chunk impact ruins.";
-  } else {
-    bandZh = "强物理碎裂"; bandEn = "Full Physics Shatter";
-    hintZh = "剧烈爆破冲击与高能自由碎块散射弹跳，每一块建材独立翻滚落定满地废墟。";
-    hintEn = "High-energy blast jolt with individual tumbling and bouncing debris blocks across the ground.";
-  }
-  if (out) out.textContent = `${b.toFixed(2)} · ${state.lang === "en" ? bandEn : bandZh}`;
-  if (hint) hint.textContent = state.lang === "en" ? hintEn : hintZh;
+  const b = Number($("#blend-slider").value) / 100;
+  const band = collapseBand(b, state.lang);
+  $("#blend-readout").textContent = `${b.toFixed(2)} · ${band.name}`;
+  $("#blend-behavior-hint").textContent = band.hint;
   $$("[data-blend]").forEach((btn) => {
     btn.classList.toggle("is-active", Math.abs(Number(btn.dataset.blend) / 100 - b) < 0.03);
   });
-}
-
-function severTower() {
-  if (collapseSim.phase === "WARNING" || collapseSim.phase === "TOPPLING") return;
-  if (collapseSim.phase === "RUINS") buildTowerBlocks();
-  collapseSim.phase = "WARNING";
-  collapseSim.t = 0;
-  collapseSim.severed = true;
-  for (const bl of collapseSim.blocks) {
-    if (bl.isWestPillar) {
-      bl.gone = true;
-      for (let i = 0; i < 4; i++) {
-        collapseSim.dust.push({
-          x: bl.hx + 11, y: bl.hy + 11,
-          vx: (Math.random() - 0.5) * 2.8,
-          vy: -Math.random() * 2.2 - 0.5,
-          r: 4 + Math.random() * 6,
-          a: 0.85,
-        });
-      }
-    }
+  if (collapse3d) {
+    collapse3d.setBlend(b);
+    updateCollapsePhasePill(collapse3d.getPhase());
+    drawCollapseCanvas();
   }
-  updateCollapsePhasePill();
-}
-
-function restoreTower() {
-  if (collapseSim.phase === "STANDING") return;
-  collapseSim.phase = "RESTORING";
-  collapseSim.t = 0;
-  for (const bl of collapseSim.blocks) bl.gone = false;
-  updateCollapsePhasePill();
 }
 
 function stepCollapseSim() {
-  const groundY = 328;
-  const pivotX = 152 + 5.2 * 25; // East pivot foot!
-  const pivotY = groundY;
-  const b = collapseSim.blend;
-
-  if (collapseSim.phase === "WARNING") {
-    collapseSim.t += 1;
-    const prog = collapseSim.t / 28;
-    const lean = -0.055 * prog;
-    const settle = 2.6 * prog;
-    const jitter = Math.sin(collapseSim.t * 1.4) * (0.6 + b * 1.2);
-    for (const bl of collapseSim.blocks) {
-      if (bl.gone) continue;
-      const dx = bl.hx - pivotX;
-      const dy = bl.hy - pivotY;
-      const cos = Math.cos(lean), sin = Math.sin(lean);
-      bl.x = pivotX + dx * cos - dy * sin + jitter;
-      bl.y = pivotY + dx * sin + dy * cos + settle;
-      bl.rot = lean;
-    }
-    if (collapseSim.t >= 28) {
-      collapseSim.phase = "TOPPLING";
-      collapseSim.t = 0;
-      for (const bl of collapseSim.blocks) {
-        if (bl.gone) continue;
-        // Higher blend -> stronger individual scatter velocity; low blend -> cohesive rigid fall
-        const scatter = b > 0.25 ? (b - 0.2) : 0;
-        const heightFactor = (bl.r + 1) / 9;
-        bl.vx = (1.6 + heightFactor * 2.4) * (0.7 + b * 0.65) + (Math.random() - 0.35) * scatter * 3.8;
-        bl.vy = -0.5 * scatter * Math.random() * 2.5;
-        bl.vrot = (0.025 + heightFactor * 0.03) * (0.8 + b * 1.4) + (Math.random() - 0.5) * scatter * 0.14;
-      }
-      updateCollapsePhasePill();
-    }
-  } else if (collapseSim.phase === "TOPPLING") {
-    collapseSim.t += 1;
-    let movingCount = 0;
-    if (b < 0.35) {
-      // Cohesive rigid-body tipping rotation around east pivot!
-      const maxAng = Math.PI * 0.485;
-      const ang = Math.min(maxAng, 0.055 + Math.pow(collapseSim.t / 38, 2.05) * maxAng);
-      const cos = Math.cos(ang), sin = Math.sin(ang);
-      for (const bl of collapseSim.blocks) {
-        if (bl.gone) continue;
-        const dx = bl.hx - pivotX;
-        const dy = bl.hy - pivotY;
-        bl.x = pivotX + dx * cos - dy * sin;
-        bl.y = Math.min(groundY - bl.bs, pivotY + dx * sin + dy * cos);
-        bl.rot = ang;
-      }
-      if (ang < maxAng - 0.005) {
-        movingCount = 1;
-      } else {
-        for (let i = 0; i < 16; i++) {
-          collapseSim.dust.push({
-            x: pivotX + 40 + Math.random() * 170,
-            y: groundY - 4,
-            vx: (Math.random() - 0.5) * 3.2,
-            vy: -Math.random() * 2.4 - 0.6,
-            r: 5 + Math.random() * 9,
-            a: 0.78,
-          });
-        }
-      }
-    } else {
-      // Hybrid / Heavy Monolith / Full Physics Shatter with bounce & friction
-      const grav = 0.24 + b * 0.14;
-      const restitution = 0.14 + b * 0.30;
-      const cohesion = Math.max(0, 1 - (b - 0.35) / 0.65);
-      for (const bl of collapseSim.blocks) {
-        if (bl.gone) continue;
-        if (collapseSim.t < 18 && cohesion > 0.2) {
-          // Early cohesive tilt before flexural fracture
-          const ang = (collapseSim.t / 18) * 0.42 * (bl.chunk === 1 ? 1.12 : 0.92);
-          const cos = Math.cos(ang), sin = Math.sin(ang);
-          const dx = bl.hx - pivotX;
-          const dy = bl.hy - pivotY;
-          bl.x = pivotX + dx * cos - dy * sin + (bl.chunk * 4 * (1 - cohesion));
-          bl.y = Math.min(groundY - bl.bs, pivotY + dx * sin + dy * cos);
-          bl.rot = ang;
-          movingCount++;
-          continue;
-        }
-        bl.vy += grav;
-        bl.x += bl.vx;
-        bl.y += bl.vy;
-        bl.rot += bl.vrot;
-        const floorY = groundY - bl.bs - (bl.r % 2) * (1 - b) * 6;
-        if (bl.y >= floorY) {
-          bl.y = floorY;
-          if (Math.abs(bl.vy) > 1.3) {
-            bl.vy = -bl.vy * restitution;
-            bl.vx *= 0.74;
-            bl.vrot *= 0.68;
-            if (Math.random() < 0.35) {
-              collapseSim.dust.push({
-                x: bl.x + 11, y: groundY - 2,
-                vx: (Math.random() - 0.5) * 2.4,
-                vy: -Math.random() * 1.8 - 0.4,
-                r: 4 + Math.random() * 7,
-                a: 0.68,
-              });
-            }
-          } else {
-            bl.vy = 0;
-            bl.vx *= 0.78;
-            bl.vrot *= 0.65;
-          }
-        }
-        bl.x = Math.max(24, Math.min(556, bl.x));
-        if (Math.abs(bl.vx) > 0.35 || Math.abs(bl.vy) > 0.35) movingCount++;
-      }
-    }
-    if (movingCount === 0 || collapseSim.t > 78) {
-      collapseSim.phase = "RUINS";
-      updateCollapsePhasePill();
-    }
-  } else if (collapseSim.phase === "RESTORING") {
-    collapseSim.t += 1;
-    let remaining = 0;
-    for (const bl of collapseSim.blocks) {
-      bl.x += (bl.hx - bl.x) * 0.22;
-      bl.y += (bl.hy - bl.y) * 0.22;
-      bl.rot *= 0.78;
-      if (Math.abs(bl.hx - bl.x) > 0.6 || Math.abs(bl.hy - bl.y) > 0.6) remaining++;
-    }
-    if (remaining === 0 || collapseSim.t > 32) {
-      buildTowerBlocks();
-    }
-  }
-
-  for (let i = collapseSim.dust.length - 1; i >= 0; i--) {
-    const d = collapseSim.dust[i];
-    d.x += d.vx;
-    d.y += d.vy;
-    d.vy *= 0.96;
-    d.r += 0.22;
-    d.a -= 0.022;
-    if (d.a <= 0) collapseSim.dust.splice(i, 1);
-  }
+  collapse3d?.step();
 }
 
 function drawCollapseCanvas() {
-  const canvas = $("#collapse-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width, H = canvas.height;
-  const groundY = 328;
-
-  // Bright daylight sky + blueprint grid
-  const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-  sky.addColorStop(0, "#D6EEFC");
-  sky.addColorStop(1, "#F3FAFE");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, groundY);
-
-  ctx.strokeStyle = "rgba(2, 132, 199, 0.11)";
-  ctx.lineWidth = 1;
-  for (let x = 22; x < W; x += 22) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, groundY); ctx.stroke();
-  }
-  for (let y = 22; y < groundY; y += 22) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
-
-  // Sunlit clouds
-  ctx.fillStyle = "rgba(255,255,255,0.85)";
-  ctx.fillRect(52, 34, 68, 16); ctx.fillRect(66, 24, 36, 12);
-  ctx.fillRect(438, 46, 86, 16); ctx.fillRect(458, 36, 44, 12);
-
-  // Minecraft grass & dirt floor
-  ctx.fillStyle = "#59B34F";
-  ctx.fillRect(0, groundY, W, 12);
-  ctx.fillStyle = "#9E7047";
-  ctx.fillRect(0, groundY + 12, W, H - groundY - 12);
-  ctx.fillStyle = "#182229";
-  ctx.fillRect(0, groundY, W, 2);
-
-  // Blueprint ghost outline when fallen
-  if (collapseSim.phase !== "STANDING") {
-    ctx.save();
-    ctx.setLineDash([5, 5]);
-    ctx.strokeStyle = "rgba(29, 154, 92, 0.55)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(152, groundY - 9 * 25, 6 * 25, 9 * 25);
-    ctx.restore();
-  }
-
-  // Blocks
-  for (const bl of collapseSim.blocks) {
-    if (bl.gone) continue;
-    ctx.save();
-    ctx.translate(bl.x + bl.bs / 2, bl.y + bl.bs / 2);
-    ctx.rotate(bl.rot);
-    const half = bl.bs / 2;
-    let fill = "#CBD5E1";
-    if (bl.kind === "pillar") fill = "#94A3B8";
-    else if (bl.kind === "roof") fill = "#475569";
-    else if (bl.kind === "glass") fill = "#7DD3FC";
-    ctx.fillStyle = fill;
-    ctx.fillRect(-half, -half, bl.bs, bl.bs);
-    // Crisp top bevel highlight
-    ctx.fillStyle = "rgba(255,255,255,0.34)";
-    ctx.fillRect(-half, -half, bl.bs, 4);
-    ctx.strokeStyle = "#1E293B";
-    ctx.lineWidth = 1.6;
-    ctx.strokeRect(-half + 0.5, -half + 0.5, bl.bs - 1, bl.bs - 1);
-    ctx.restore();
-  }
-
-  // Dust puffs
-  for (const d of collapseSim.dust) {
-    ctx.fillStyle = `rgba(226, 220, 205, ${Math.max(0, d.a)})`;
-    ctx.fillRect(d.x - d.r / 2, d.y - d.r / 2, d.r, d.r);
-  }
-
-  // Corner surveyor HUD pill inside canvas
-  const pillText = collapseSim.phase === "STANDING"
-    ? "tower_alpha · 980 · STANDING"
-    : `physics_blend = ${collapseSim.blend.toFixed(2)}`;
-  ctx.font = "700 12px 'JetBrains Mono', Consolas, monospace";
-  const tw = ctx.measureText(pillText).width;
-  ctx.fillStyle = "rgba(24, 34, 41, 0.88)";
-  ctx.fillRect(14, 14, tw + 22, 24);
-  ctx.fillStyle = "#F59E0B";
-  ctx.fillRect(14, 14, 4, 24);
-  ctx.fillStyle = "#F8FAFC";
-  ctx.fillText(pillText, 26, 30);
+  collapse3d?.render();
 }
 
 // =========================================================================
@@ -997,31 +699,18 @@ function bindEvents() {
 
   // Collapse sandbox controls
   $("#btn-sever-tower").addEventListener("click", () => {
-    severTower();
-    if (prefersReducedMotion) {
-      for (let i = 0; i < 65; i++) stepCollapseSim();
-      drawCollapseCanvas();
-    }
+    collapse3d?.sever();
+    if (prefersReducedMotion) collapse3d?.stepFrames(200);
   });
   $("#btn-reset-tower").addEventListener("click", () => {
-    restoreTower();
-    if (prefersReducedMotion) {
-      buildTowerBlocks();
-      drawCollapseCanvas();
-    }
+    collapse3d?.restore();
+    if (prefersReducedMotion) collapse3d?.stepFrames(36);
   });
-  $("#blend-slider").addEventListener("input", (e) => {
-    collapseSim.blend = Number(e.target.value) / 100;
-    updateCollapseReadout();
-    if (prefersReducedMotion) drawCollapseCanvas();
-  });
+  $("#blend-slider").addEventListener("input", updateCollapseReadout);
   $$("[data-blend]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const val = Number(btn.dataset.blend);
-      $("#blend-slider").value = String(val);
-      collapseSim.blend = val / 100;
+      $("#blend-slider").value = btn.dataset.blend;
       updateCollapseReadout();
-      if (prefersReducedMotion) drawCollapseCanvas();
     });
   });
   $$("[data-cgal]").forEach((btn) => {
