@@ -10,7 +10,7 @@ const I18N = {
     "nav.zones": "区域展台",
     "nav.compat": "生态兼容",
     "hero.badge_zerodep": "零前置单 JAR · 免装 Kotlin for Forge",
-    "hero.badge_versions": "MC 1.20.1 & 1.21.1 实测通过",
+    "hero.badge_versions": "MC 1.20.1 / 1.21.1 / 26.3 实测通过",
     "hero.title": "物理坍塌与空间规则，装进你的方块世界",
     "hero.subtitle":
       "专为高生态版本打造的零前置独立模组：一边是承重求解、偏心倾倒、零指令勘测仪与蓝图一键复原；另一边是方形/球形局部空间规则、重力场与 RGB 氛围调色。放进 mods 文件夹即可开玩。",
@@ -87,7 +87,7 @@ const I18N = {
     "compat.f_perf": "优化与联机",
     "install.title": "30 秒零前置安装步骤",
     "install.s1_t": "核对版本与加载器",
-    "install.s1_d": "MC 1.20.1 选用 Forge 47 / NeoForge 47.1（Java 17+）；MC 1.21.1 选用 NeoForge 21.1（Java 21+）。",
+    "install.s1_d": "MC 1.20.1 用 Forge 47 / NeoForge 47.1（Java 17+）；MC 1.21.1 用 NeoForge 21.1（Java 21+）；MC 26.3 用 NeoForge 26.3（Java 25）。",
     "install.s2_t": "直接放进 mods/ 文件夹",
     "install.s2_d": "客户端与服务端同放单个 JAR，无需安装 Kotlin for Forge 或任何额外前置库。",
     "install.s3_t": "进游戏即刻上手",
@@ -112,7 +112,7 @@ const I18N = {
     "nav.zones": "Zone Rules Booth",
     "nav.compat": "Compatibility",
     "hero.badge_zerodep": "Zero-Dep Single JAR · No Kotlin for Forge",
-    "hero.badge_versions": "Verified on MC 1.20.1 & 1.21.1",
+    "hero.badge_versions": "Verified on MC 1.20.1 / 1.21.1 / 26.3",
     "hero.title": "Structural Collapse & Spatial Rules for Your Block World",
     "hero.subtitle":
       "Drop-in standalone mods built for high-ecosystem Minecraft versions: asymmetric toppling, zero-command surveyor console, and instant blueprint restore — paired with box/sphere spatial rule zones, gravity fields, and an inline RGB mood picker.",
@@ -189,7 +189,7 @@ const I18N = {
     "compat.f_perf": "Perf & Utility",
     "install.title": "30-Second Zero-Dependency Setup",
     "install.s1_t": "Match Version & Loader",
-    "install.s1_d": "MC 1.20.1 uses Forge 47 / NeoForge 47.1 (Java 17+); MC 1.21.1 uses NeoForge 21.1 (Java 21+).",
+    "install.s1_d": "MC 1.20.1 uses Forge 47 / NeoForge 47.1 (Java 17+); MC 1.21.1 uses NeoForge 21.1 (Java 21+); MC 26.3 uses NeoForge 26.3 (Java 25).",
     "install.s2_t": "Drop Into mods/",
     "install.s2_d": "Place the single JAR on both client and server. No Kotlin for Forge or extra library mods required.",
     "install.s3_t": "Play Without Commands",
@@ -360,6 +360,12 @@ async function hydrateFromGitHub() {
           target.assets["1.20.1"].datapackUrl = a.browser_download_url;
         } else if (a.name.includes("1.21.1") && a.name.endsWith(".zip")) {
           target.assets["1.21.1"].datapackUrl = a.browser_download_url;
+        } else if (a.name.includes("mc26.3") && a.name.endsWith(".jar") && target.assets["26.3"]) {
+          target.assets["26.3"].filename = a.name;
+          target.assets["26.3"].downloadUrl = a.browser_download_url;
+          target.assets["26.3"].sizeBytes = a.size;
+        } else if (a.name.includes("26.3") && a.name.endsWith(".zip") && target.assets["26.3"]) {
+          target.assets["26.3"].datapackUrl = a.browser_download_url;
         }
       }
       syncedAny = true;
@@ -370,8 +376,8 @@ async function hydrateFromGitHub() {
     const badge = $("#live-sync-badge");
     if (badge) {
       badge.textContent = state.lang === "en"
-        ? `Live GitHub Releases · ${state.manifest.mods.collapse.tag}`
-        : `已同步 GitHub 最新版 · ${state.manifest.mods.collapse.tag}`;
+        ? `Live GitHub Releases · ${state.manifest.mods.zone_rules.tag}`
+        : `已同步 GitHub 最新版 · ${state.manifest.mods.zone_rules.tag}`;
     }
   }
 }
@@ -384,12 +390,32 @@ function renderDownloadDesk() {
   const zr = state.manifest.mods.zone_rules;
   const zrA = zr.assets[mc];
 
-  $("#dl-collapse-ver").textContent = col.tag;
-  $("#dl-collapse-link").href = colA.downloadUrl;
+  const colLink = $("#dl-collapse-link");
+  const colShaBtn = $("#copy-collapse-sha");
   $("#rel-collapse-link").href = col.releaseUrl;
-  $("#dl-collapse-meta").textContent = state.lang === "en"
-    ? `${formatMB(colA.sizeBytes)} · ${colA.java} · Surveyor & Console`
-    : `${formatMB(colA.sizeBytes)} · ${colA.java} · 勘测仪与控制台`;
+  if (colA) {
+    $("#dl-collapse-ver").textContent = col.tag;
+    colLink.href = colA.downloadUrl;
+    colLink.dataset.switchMc = "";
+    colLink.target = "_blank";
+    colLink.textContent = t("desk.download_jar");
+    colLink.className = "btn btn-voxel-amber";
+    colShaBtn.hidden = false;
+    $("#dl-collapse-meta").textContent = state.lang === "en"
+      ? `${formatMB(colA.sizeBytes)} · ${colA.java} · Surveyor & Console`
+      : `${formatMB(colA.sizeBytes)} · ${colA.java} · 勘测仪与控制台`;
+  } else {
+    $("#dl-collapse-ver").textContent = state.lang === "en" ? "Flagship" : "主线内置";
+    colLink.href = "#downloads";
+    colLink.dataset.switchMc = "1.21.1";
+    colLink.removeAttribute("target");
+    colLink.textContent = state.lang === "en" ? "Switch to 1.21.1 JAR" : "切到 1.21.1 单 JAR";
+    colLink.className = "btn btn-voxel-ghost";
+    colShaBtn.hidden = true;
+    $("#dl-collapse-meta").textContent = state.lang === "en"
+      ? "MC 26.3 collapse (with free-voxel debris) ships inside flagship Minecraftica; pick 1.20.1 / 1.21.1 for standalone JAR."
+      : "MC 26.3 坍塌（含自由体素碎块）已内置于主线；独立单 JAR 请选 1.20.1 / 1.21.1";
+  }
 
   $("#dl-zones-ver").textContent = zr.tag;
   $("#dl-zones-link").href = zrA.downloadUrl;
@@ -685,6 +711,14 @@ function bindEvents() {
     });
   });
 
+  $("#dl-collapse-link").addEventListener("click", (e) => {
+    const sw = e.currentTarget.dataset.switchMc;
+    if (sw) {
+      e.preventDefault();
+      const targetBtn = $(`[data-mc="${sw}"]`);
+      if (targetBtn) targetBtn.click();
+    }
+  });
   $("#copy-collapse-sha").addEventListener("click", () => copySha("collapse"));
   $("#copy-zones-sha").addEventListener("click", () => copySha("zone_rules"));
 
