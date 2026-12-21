@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#F7F5EE">
+  <title>Minecraftica — 零前置多版本 Minecraft 物理坍塌与空间规则展厅</title>
+  <meta name="description" content="Minecraftica 官方独立模组展厅与发行门户：Structural Collapse Engine（结构物理坍塌引擎）与 Spatial Zone Rules Engine（空间区域规则引擎），支持 MC 1.20.1 与 MC 1.21.1 零前置单 JAR 下载与在线互动体验。">
+  <meta property="og:title" content="Minecraftica — Minecraft 物理坍塌与空间规则互动展厅">
+  <meta property="og:description" content="零前置单 JAR，免 Kotlin for Forge，支持 MC 1.20.1 & 1.21.1。在线试玩物理混合光谱坍塌沙盒与方形/球形区域规则设计台。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/tower-topple.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 29,9 16,16 3,9' fill='%2322C55E' stroke='%23182229' stroke-width='2'/%3E%3Cpolygon points='3,9 16,16 16,30 3,23' fill='%23F59E0B' stroke='%23182229' stroke-width='2'/%3E%3Cpolygon points='29,9 16,16 16,30 29,23' fill='%230EA5E9' stroke='%23182229' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">跳转到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Minecraftica Home">
+        <svg class="brand-cube" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <polygon points="16,2 29,9 16,16 3,9" fill="#22C55E" stroke="#182229" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="3,9 16,16 16,30 3,23" fill="#F59E0B" stroke="#182229" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="29,9 16,16 16,30 29,23" fill="#0EA5E9" stroke="#182229" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">MINECRAFTICA</span>
+        <span class="brand-tag" data-i18n="nav.hall">模组展厅</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#downloads" data-i18n="nav.downloads">快速下载</a>
+        <a href="#booth-collapse" data-i18n="nav.collapse">坍塌展台</a>
+        <a href="#booth-zones" data-i18n="nav.zones">区域展台</a>
+        <a href="#compat" data-i18n="nav.compat">生态兼容</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-voxel-ghost btn-sm" id="lang-toggle" aria-label="Switch Language">EN / 中文</button>
+        <a class="btn btn-voxel-dark btn-sm" href="https://github.com/Minecraftica" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO EXHIBITION HALL & INSTANT ZERO-DEP DOWNLOAD DESK -->
+    <section id="top" class="section hero-section">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="pill-row">
+            <span class="badge badge-emerald" data-i18n="hero.badge_zerodep">零前置单 JAR · 免装 Kotlin for Forge</span>
+            <span class="badge badge-stone" id="live-sync-badge" data-i18n="hero.badge_versions">MC 1.20.1 &amp; 1.21.1 实测通过</span>
+          </div>
+
+          <h1 data-i18n="hero.title">物理坍塌与空间规则，装进你的方块世界</h1>
+          <p class="lead" data-i18n="hero.subtitle">
+            专为高生态版本打造的零前置独立模组：一边是承重求解、偏心倾倒、零指令勘测仪与蓝图一键复原；另一边是方形/球形局部空间规则、重力场与 RGB 氛围调色。放进 mods 文件夹即可开玩。
+          </p>
+
+          <!-- Instant Download Desk -->
+          <div id="downloads" class="download-desk plinth">
+            <div class="desk-top">
+              <span class="desk-label" data-i18n="desk.pick_version">选择你的游戏版本</span>
+              <div class="segmented" role="tablist" aria-label="Minecraft Version Selector">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mc="1.20.1">
+                  <strong>MC 1.20.1</strong>
+                  <span>Forge 47 / NeoForge 47.1</span>
+                </button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mc="1.21.1">
+                  <strong>MC 1.21.1</strong>
+                  <span>NeoForge 21.1</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="desk-cards">
+              <!-- Structural Collapse Card -->
+              <article class="mod-dl-card mod-dl-amber">
+                <div class="mod-dl-top">
+                  <span class="mod-kicker">minecraftica_collapse</span>
+                  <span class="ver-chip" id="dl-collapse-ver">v0.1.0-beta.2</span>
+                </div>
+                <h2 class="mod-dl-title" data-i18n="mod.collapse.name">结构物理坍塌引擎</h2>
+                <p class="mod-dl-meta" id="dl-collapse-meta">2.36 MB · Java 17+ · 勘测仪与控制台</p>
+                <div class="mod-dl-actions">
+                  <a class="btn btn-voxel-amber" id="dl-collapse-link" href="https://github.com/Minecraftica/structural-collapse/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.download_jar">下载单 JAR</a>
+                  <button type="button" class="btn btn-voxel-ghost btn-sm" id="copy-collapse-sha" data-i18n="desk.copy_sha">复制 SHA-256</button>
+                  <a class="text-link" id="rel-collapse-link" href="https://github.com/Minecraftica/structural-collapse/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.changelog">更新日志 ↗</a>
+                </div>
+              </article>
+
+              <!-- Spatial Zone Rules Card -->
+              <article class="mod-dl-card mod-dl-sky">
+                <div class="mod-dl-top">
+                  <span class="mod-kicker">minecraftica_zone_rules</span>
+                  <span class="ver-chip" id="dl-zones-ver">v0.1.0-beta.2</span>
+                </div>
+                <h2 class="mod-dl-title" data-i18n="mod.zones.name">空间区域规则引擎</h2>
+                <p class="mod-dl-meta" id="dl-zones-meta">2.30 MB · Java 17+ · 方形默认 + RGB</p>
+                <div class="mod-dl-actions">
+                  <a class="btn btn-voxel-sky" id="dl-zones-link" href="https://github.com/Minecraftica/spatial-zone-rules/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.download_jar">下载单 JAR</a>
+                  <button type="button" class="btn btn-voxel-ghost btn-sm" id="copy-zones-sha" data-i18n="desk.copy_sha">复制 SHA-256</button>
+                  <a class="text-link" id="dl-zones-dp" href="https://github.com/Minecraftica/spatial-zone-rules/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.datapack">示例数据包 ↗</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Live Showcase Diorama -->
+        <div class="hero-stage">
+          <div class="vitrine plinth">
+            <div class="vitrine-bar">
+              <span class="vitrine-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="vitrine-title" id="hero-shot-title" data-i18n="hero.shot1">高塔偏心倾倒 · MC 1.20.1 24-Mod 实机</span>
+              <button type="button" class="vitrine-zoom" id="hero-zoom-btn" data-i18n="ui.enlarge">放大查看</button>
+            </div>
+            <button type="button" class="vitrine-media-btn" id="hero-media-trigger" aria-label="放大查看实机画面">
+              <img id="hero-main-img" src="media/tower-topple.png" alt="高塔偏心倾倒实机截图" width="1280" height="720" fetchpriority="high">
+            </button>
+            <div class="vitrine-thumbs" role="tablist" aria-label="Hero Showcase Shots">
+              <button type="button" class="thumb-chip is-active" data-hero-idx="0" data-i18n="hero.tab1">高塔倾倒</button>
+              <button type="button" class="thumb-chip" data-hero-idx="1" data-i18n="hero.tab2">勘测仪 HUD</button>
+              <button type="button" class="thumb-chip" data-hero-idx="2" data-i18n="hero.tab3">区域 3D 线框</button>
+              <button type="button" class="thumb-chip" data-hero-idx="3" data-i18n="hero.tab4">内嵌 RGB 调色</button>
+            </div>
+          </div>
+
+          <div class="fact-strip">
+            <div class="fact-pill">
+              <strong>0</strong>
+              <span data-i18n="fact.deps">外部前置库</span>
+            </div>
+            <div class="fact-pill">
+              <strong>17 / 24</strong>
+              <span data-i18n="fact.compat">实测共载 Mod</span>
+            </div>
+            <div class="fact-pill">
+              <strong>100%</strong>
+              <span data-i18n="fact.ui">内置零指令闭环</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EXHIBITION BOOTH 01 — STRUCTURAL COLLAPSE ENGINE -->
+    <section id="booth-collapse" class="section booth-meadow">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="booth-tag booth-tag-amber" data-i18n="collapse.tag">展台 01 · STRUCTURAL COLLAPSE ENGINE</span>
+            <h2 data-i18n="collapse.heading">结构物理坍塌互动沙盒</h2>
+          </div>
+          <p class="section-note" data-i18n="collapse.desc">
+            严格按需启用，不破坏日常生存世界。拖动下方「物理混合光谱」滑条并切断承重柱，直接感受从电影级整体倾倒到强物理碎块飞溅的连续变化。
+          </p>
+        </div>
+
+        <div class="booth-grid">
+          <!-- Interactive Collapse Tower Canvas -->
+          <div class="sandbox-card plinth">
+            <div class="sandbox-head">
+              <div class="sandbox-title-group">
+                <strong data-i18n="collapse.sim_title">交互式高塔坍塌实验台</strong>
+                <span class="status-pill status-emerald" id="collapse-phase-pill">STANDING · 完整</span>
+              </div>
+              <div class="sandbox-btns">
+                <button type="button" class="btn btn-voxel-amber btn-sm" id="btn-sever-tower" data-i18n="collapse.btn_sever">切断西侧承重柱</button>
+                <button type="button" class="btn btn-voxel-emerald btn-sm" id="btn-reset-tower" data-i18n="collapse.btn_reset">一键蓝图复原</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage canvas-stage-meadow">
+              <canvas id="collapse-canvas" width="600" height="390" aria-label="交互式高塔坍塌物理模拟画布"></canvas>
+            </div>
+
+            <div class="control-panel">
+              <div class="slider-header">
+                <label for="blend-slider" data-i18n="collapse.blend_label">物理混合光谱 (physics_blend)</label>
+                <output id="blend-readout" for="blend-slider">0.50 · 混合写实</output>
+              </div>
+              <div class="spectrum-wrap">
+                <input id="blend-slider" class="spectrum-slider" type="range" min="0" max="100" value="50">
+              </div>
+              <div class="preset-row preset-grid-2x2" role="group" aria-label="Collapse Physics Presets">
+                <button type="button" class="chip-btn" data-blend="0" data-i18n="collapse.p0">0.00 纯脚本电影</button>
+                <button type="button" class="chip-btn is-active" data-blend="50" data-i18n="collapse.p50">0.50 混合写实</button>
+                <button type="button" class="chip-btn" data-blend="72" data-i18n="collapse.p72">0.72 重型巨构</button>
+                <button type="button" class="chip-btn" data-blend="100" data-i18n="collapse.p100">1.00 强物理碎裂</button>
+              </div>
+              <p class="behavior-hint" id="blend-behavior-hint" data-i18n="collapse.hint_hybrid">
+                平衡整体巨构惯性与中空折断碎块，倒塌后生成 90° 可探索废墟与经典碎石堆。
+              </p>
+            </div>
+          </div>
+
+          <!-- Real Collapse Screenshots + Key Features -->
+          <div class="showcase-col">
+            <div class="gallery-panel plinth">
+              <div class="gallery-tabs" role="tablist" aria-label="Collapse Gallery Categories">
+                <button type="button" class="gtab is-active" role="tab" aria-selected="true" data-cgal="physics" data-i18n="collapse.tab_physics">实景物理坍塌 (3)</button>
+                <button type="button" class="gtab" role="tab" aria-selected="false" data-cgal="ui" data-i18n="collapse.tab_ui">零指令内置 UI (3)</button>
+              </div>
+              <div class="gallery-mosaic" id="collapse-gallery">
+                <!-- Populated cleanly from real verified media -->
+              </div>
+            </div>
+
+            <div class="mini-feature-grid">
+              <div class="mini-card plinth">
+                <span class="mini-num">01</span>
+                <h3 data-i18n="collapse.f1_t">结构坍塌勘测仪</h3>
+                <p data-i18n="collapse.f1_d">创造栏即拿即用：左键点 A 不破方块、右键点 B、Shift+右键直开控制台，10 秒上手零指令。</p>
+              </div>
+              <div class="mini-card plinth">
+                <span class="mini-num">02</span>
+                <h3 data-i18n="collapse.f2_t">多形态力学与斜坡</h3>
+                <p data-i18n="collapse.f2_d">高塔偏心折断、宽体公寓中部饼式塌陷、高架桥 1/8 贴地真斜坡，倒塌后均可自由行走。</p>
+              </div>
+              <div class="mini-card plinth">
+                <span class="mini-num">03</span>
+                <h3 data-i18n="collapse.f3_t">蓝图无损复原</h3>
+                <p data-i18n="collapse.f3_d">登记时自动压缩存档原貌，重启存档依旧保留，随时一键还原反复体验不同爆破方案。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXHIBITION BOOTH 02 — SPATIAL ZONE RULES ENGINE -->
+    <section id="booth-zones" class="section booth-sky">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="booth-tag booth-tag-sky" data-i18n="zones.tag">展台 02 · SPATIAL ZONE RULES ENGINE</span>
+            <h2 data-i18n="zones.heading">空间区域规则与方形/球形规划台</h2>
+          </div>
+          <p class="section-note" data-i18n="zones.desc">
+            所有区域方块现已默认采用贴合建筑的「方形长方体」范围，并支持一键切换「球形」应对浮空岛与能量罩。内嵌实时 RGB 调色与四层优先级叠栈。
+          </p>
+        </div>
+
+        <div class="booth-grid">
+          <!-- Interactive Box/Sphere Room Planner Canvas -->
+          <div class="sandbox-card plinth">
+            <div class="sandbox-head">
+              <div class="sandbox-title-group">
+                <strong data-i18n="zones.sim_title">3D 房间范围与氛围模拟台</strong>
+                <span class="status-pill status-sky" id="zone-volume-pill">24 × 16 × 24 格</span>
+              </div>
+              <div class="shape-toggle" role="group" aria-label="Zone Shape Switch">
+                <button type="button" class="chip-btn is-active" data-shape="box" data-i18n="zones.shape_box">方形 (默认)</button>
+                <button type="button" class="chip-btn" data-shape="sphere" data-i18n="zones.shape_sphere">球形</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage canvas-stage-sky">
+              <canvas id="zone-canvas" width="600" height="390" aria-label="交互式空间区域方形与球形 3D 线框模拟画布"></canvas>
+            </div>
+
+            <div class="control-panel">
+              <div class="preset-row preset-grid-2x2" role="group" aria-label="Zone Presets">
+                <button type="button" class="chip-btn is-active" data-zpreset="safe_haven" data-i18n="zones.pr_haven">L0 安全主城</button>
+                <button type="button" class="chip-btn" data-zpreset="moon_gravity" data-i18n="zones.pr_moon">L1 低重月球 0.30×</button>
+                <button type="button" class="chip-btn" data-zpreset="cozy_hearth" data-i18n="zones.pr_hearth">L3 暖炉酒馆</button>
+                <button type="button" class="chip-btn" data-zpreset="arcane_study" data-i18n="zones.pr_study">L3 秘境书房</button>
+              </div>
+
+              <div class="zone-sliders-grid" id="zone-box-controls">
+                <label class="mini-slider">
+                  <span><em data-i18n="zones.half_x">半宽 X</em> <b id="val-hx">12m</b></span>
+                  <input id="sl-hx" type="range" min="4" max="32" value="12">
+                </label>
+                <label class="mini-slider">
+                  <span><em data-i18n="zones.half_y">半高 Y</em> <b id="val-hy">8m</b></span>
+                  <input id="sl-hy" type="range" min="4" max="24" value="8">
+                </label>
+                <label class="mini-slider">
+                  <span><em data-i18n="zones.half_z">半深 Z</em> <b id="val-hz">12m</b></span>
+                  <input id="sl-hz" type="range" min="4" max="32" value="12">
+                </label>
+              </div>
+
+              <div class="zone-sliders-grid is-hidden" id="zone-sphere-controls">
+                <label class="mini-slider mini-slider-wide">
+                  <span><em data-i18n="zones.radius">作用半径 R</em> <b id="val-r">14m</b></span>
+                  <input id="sl-r" type="range" min="4" max="32" value="14">
+                </label>
+              </div>
+
+              <div class="swatch-bar">
+                <span class="swatch-label" data-i18n="zones.rgb_label">氛围雾色</span>
+                <div class="swatch-group" role="group" aria-label="Ambient RGB Swatches">
+                  <button type="button" class="swatch-dot is-active" data-rgb="#754D2B" style="--sw:#754D2B" aria-label="暖炉 #754D2B"></button>
+                  <button type="button" class="swatch-dot" data-rgb="#2E6A75" style="--sw:#2E6A75" aria-label="洁净 #2E6A75"></button>
+                  <button type="button" class="swatch-dot" data-rgb="#3B82F6" style="--sw:#3B82F6" aria-label="星蓝 #3B82F6"></button>
+                  <button type="button" class="swatch-dot" data-rgb="#2D7D5B" style="--sw:#2D7D5B" aria-label="翡翠 #2D7D5B"></button>
+                  <button type="button" class="swatch-dot" data-rgb="#5A8CB4" style="--sw:#5A8CB4" aria-label="冰霜 #5A8CB4"></button>
+                  <button type="button" class="swatch-dot" data-rgb="#D97706" style="--sw:#D97706" aria-label="琥珀 #D97706"></button>
+                </div>
+                <code class="hex-chip" id="zone-hex-readout">#754D2B</code>
+              </div>
+
+              <div class="synergy-banner" id="zone-synergy-banner" role="status" aria-live="polite">
+                <strong>联动状态：</strong><span>L0 安全主城 → 自动拦截 Structural Collapse 坍塌，建筑零受损</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Zone Rules Screenshots + L0-L3 Priority Stack -->
+          <div class="showcase-col">
+            <div class="gallery-panel plinth">
+              <div class="gallery-head-plain">
+                <strong data-i18n="zones.gallery_title">实机内置界面与 3D 线框 (MC 1.21.1)</strong>
+                <span data-i18n="zones.gallery_tip">点击任意画面放大查看</span>
+              </div>
+              <div class="gallery-mosaic" id="zones-gallery">
+                <!-- Populated cleanly from real verified media -->
+              </div>
+            </div>
+
+            <div class="stack-card plinth">
+              <h3 data-i18n="zones.stack_title">四层确定性优先级叠栈（L0–L3）</h3>
+              <ol class="layer-list">
+                <li><span class="layer-badge l0">L0</span><strong data-i18n="zones.l0_t">硬保护与局部规则</strong><span data-i18n="zones.l0_d">安全主城、禁爆破/禁破坏，自动否决坍塌写入</span></li>
+                <li><span class="layer-badge l1">L1</span><strong data-i18n="zones.l1_t">空间物理与重力场</strong><span data-i18n="zones.l1_d">月球 0.30× 低重或高压区，实时影响坍塌加速度</span></li>
+                <li><span class="layer-badge l2">L2</span><strong data-i18n="zones.l2_t">可扩展第三方模块槽</strong><span data-i18n="zones.l2_d">纯 Java-ABI 扩展与休眠模块无损保留</span></li>
+                <li><span class="layer-badge l3">L3</span><strong data-i18n="zones.l3_t">连续羽化氛围与雾效</strong><span data-i18n="zones.l3_d">RGB 雾色、氛围粒子与跨边界丝滑过渡</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ECOSYSTEM COMPATIBILITY & ZERO-DEP INSTALL GUIDE -->
+    <section id="compat" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="booth-tag booth-tag-emerald" data-i18n="compat.tag">展台 03 · 实测生态兼容与路线图</span>
+            <h2 data-i18n="compat.heading">主流大包实测共载，零冲突安心开荒</h2>
+          </div>
+          <div class="filter-row" role="tablist" aria-label="Compatibility Filter">
+            <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-cfilter="all" data-i18n="compat.f_all">全部 (12)</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cfilter="render" data-i18n="compat.f_render">渲染与光影</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cfilter="physics" data-i18n="compat.f_physics">物理与机械</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cfilter="perf" data-i18n="compat.f_perf">优化与联机</button>
+          </div>
+        </div>
+
+        <div class="compat-grid" id="compat-grid">
+          <!-- Populated from verified compat list -->
+        </div>
+
+        <div class="bottom-two">
+          <div class="guide-card plinth">
+            <h3 data-i18n="install.title">30 秒零前置安装步骤</h3>
+            <ol class="steps-list">
+              <li><strong data-i18n="install.s1_t">核对版本与加载器</strong><span data-i18n="install.s1_d">MC 1.20.1 选用 Forge 47 / NeoForge 47.1（Java 17+）；MC 1.21.1 选用 NeoForge 21.1（Java 21+）。</span></li>
+              <li><strong data-i18n="install.s2_t">直接放进 mods/ 文件夹</strong><span data-i18n="install.s2_d">客户端与服务端同放单个 JAR，无需安装 Kotlin for Forge 或任何额外前置库。</span></li>
+              <li><strong data-i18n="install.s3_t">进游戏即刻上手</strong><span data-i18n="install.s3_d">在创造栏拿「结构坍塌勘测仪」或「场景规则控制器 / 领域规则核心」，打开内置界面即可零指令体验。</span></li>
+            </ol>
+          </div>
+
+          <div class="roadmap-card plinth">
+            <h3 data-i18n="fronts.title">三大版本阵地分工</h3>
+            <div class="front-list">
+              <div class="front-item">
+                <span class="front-ver front-emerald">MC 1.20.1</span>
+                <div>
+                  <strong data-i18n="fronts.v1201_t">黄金整合包兼容阵地</strong>
+                  <p data-i18n="fronts.v1201_d">零前置单 JAR，长期维护与 VS2 / Create 6 / Embeddium / Oculus 等高生态模组深度兼容。</p>
+                </div>
+              </div>
+              <div class="front-item">
+                <span class="front-ver front-sky">MC 1.21.1</span>
+                <div>
+                  <strong data-i18n="fronts.v1211_t">新生代 NeoForge 阵地</strong>
+                  <p data-i18n="fronts.v1211_d">零前置单 JAR，原生支持 NeoForge 21.1 与全套内置 UI 闭环体验。</p>
+                </div>
+              </div>
+              <div class="front-item">
+                <span class="front-ver front-amber">MC 26.3</span>
+                <div>
+                  <strong data-i18n="fronts.v263_t">Minecraftica 旗舰主线</strong>
+                  <p data-i18n="fronts.v263_d">承载自由体素 3D 碎块、自研 Atmosphere 光影、空投舱、泰坦破墙与完整战役生态。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>Minecraftica</strong>
+        <span data-i18n="footer.copy">All Rights Reserved · 个人游玩、公益服与 Modrinth / CurseForge 整合包免费使用</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Minecraftica" target="_blank" rel="noopener noreferrer" data-i18n="footer.org">GitHub 组织</a>
+        <a href="https://github.com/Minecraftica/structural-collapse/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issue_c">坍塌引擎反馈</a>
+        <a href="https://github.com/Minecraftica/spatial-zone-rules/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issue_z">区域规则反馈</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-shell plinth">
+      <div class="lightbox-bar">
+        <strong id="lightbox-caption">实机画面预览</strong>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-voxel-ghost btn-sm" id="lb-prev" aria-label="上一张">←</button>
+          <button type="button" class="btn btn-voxel-ghost btn-sm" id="lb-next" aria-label="下一张">→</button>
+          <button type="button" class="btn btn-voxel-dark btn-sm" id="lb-close" data-i18n="ui.close">关闭</button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="media/tower-topple.png" alt="实机画面预览" width="1280" height="720">
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

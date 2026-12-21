@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-21T00:55:00Z",
+  "organization": "Minecraftica",
+  "mods": {
+    "collapse": {
+      "repo": "Minecraftica/structural-collapse",
+      "modId": "minecraftica_collapse",
+      "tag": "v0.1.0-beta.2",
+      "version": "0.1.0-beta.2",
+      "releaseUrl": "https://github.com/Minecraftica/structural-collapse/releases/tag/v0.1.0-beta.2",
+      "issuesUrl": "https://github.com/Minecraftica/structural-collapse/issues",
+      "assets": {
+        "1.20.1": {
+          "filename": "minecraftica_collapse-0.1.0-beta.2+mc1.20.1-forge-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/structural-collapse/releases/download/v0.1.0-beta.2/minecraftica_collapse-0.1.0-beta.2%2Bmc1.20.1-forge-neoforge.jar",
+          "sizeBytes": 2474130,
+          "sha256": "cfc0a2b56836f393feaccd1141e856464a2724268f3e93533a576d1c1da8feaa",
+          "loader": "Forge 47.x / NeoForge 47.1.x",
+          "java": "Java 17+"
+        },
+        "1.21.1": {
+          "filename": "minecraftica_collapse-0.1.0-beta.2+mc1.21.1-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/structural-collapse/releases/download/v0.1.0-beta.2/minecraftica_collapse-0.1.0-beta.2%2Bmc1.21.1-neoforge.jar",
+          "sizeBytes": 2473566,
+          "sha256": "b0eccf1abd37f5faba291462e3ba1c9ec478044707dd35900eb21cc6d3089bfb",
+          "loader": "NeoForge 21.1.x",
+          "java": "Java 21+"
+        }
+      }
+    },
+    "zone_rules": {
+      "repo": "Minecraftica/spatial-zone-rules",
+      "modId": "minecraftica_zone_rules",
+      "tag": "v0.1.0-beta.2",
+      "version": "0.1.0-beta.2",
+      "releaseUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/tag/v0.1.0-beta.2",
+      "issuesUrl": "https://github.com/Minecraftica/spatial-zone-rules/issues",
+      "assets": {
+        "1.20.1": {
+          "filename": "minecraftica_zone_rules-0.1.0-beta.2+mc1.20.1-forge-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.2/minecraftica_zone_rules-0.1.0-beta.2%2Bmc1.20.1-forge-neoforge.jar",
+          "sizeBytes": 2408516,
+          "sha256": "d7d3aeaeefcf8235b22f22d0cb7bef3917a4941ffeebb3e3976a52cba434ff49",
+          "datapackFilename": "example_zone_rules-mc1.20.1-datapack.zip",
+          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.2/example_zone_rules-mc1.20.1-datapack.zip",
+          "loader": "Forge 47.x / NeoForge 47.1.x",
+          "java": "Java 17+"
+        },
+        "1.21.1": {
+          "filename": "minecraftica_zone_rules-0.1.0-beta.2+mc1.21.1-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.2/minecraftica_zone_rules-0.1.0-beta.2%2Bmc1.21.1-neoforge.jar",
+          "sizeBytes": 2383974,
+          "sha256": "72eb315f057c86ab01a4664bac3c845062fa9477c9b856160d1594eb49d53029",
+          "datapackFilename": "example_zone_rules-mc1.21.1-datapack.zip",
+          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.2/example_zone_rules-mc1.21.1-datapack.zip",
+          "loader": "NeoForge 21.1.x",
+          "java": "Java 21+"
+        }
+      }
+    }
+  }
+}
