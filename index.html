@@ -247,19 +247,24 @@
         <div class="booth-grid">
           <!-- Interactive Box/Sphere Room Planner Canvas -->
           <div class="sandbox-card plinth">
-            <div class="sandbox-head">
+            <div class="sandbox-head sandbox-head-zones">
               <div class="sandbox-title-group">
                 <strong data-i18n="zones.sim_title">3D 房间范围与氛围模拟台</strong>
                 <span class="status-pill status-sky" id="zone-volume-pill">24 × 16 × 24 格</span>
               </div>
-              <div class="shape-toggle" role="group" aria-label="Zone Shape Switch">
-                <button type="button" class="chip-btn is-active" data-shape="box" data-i18n="zones.shape_box">方形 (默认)</button>
-                <button type="button" class="chip-btn" data-shape="sphere" data-i18n="zones.shape_sphere">球形</button>
+              <div class="zone-toolbar">
+                <div class="shape-toggle" role="group" aria-label="Zone Shape Switch">
+                  <button type="button" class="chip-btn is-active" data-shape="box" data-i18n="zones.shape_box">方形 (默认)</button>
+                  <button type="button" class="chip-btn" data-shape="sphere" data-i18n="zones.shape_sphere">球形</button>
+                </div>
+                <button type="button" class="btn btn-voxel-amber btn-sm" id="btn-zone-action">引爆 TNT 测试</button>
               </div>
             </div>
 
             <div class="canvas-stage canvas-stage-sky">
               <canvas id="zone-canvas" width="600" height="390" aria-label="交互式空间区域方形与球形 3D 线框模拟画布"></canvas>
+              <div class="canvas-hud-pill" id="zone-hud-pill" style="--pill-accent:#1D9A5C">BOX · 安全主城 · 免疫爆炸</div>
+              <div class="canvas-callout-pill" id="zone-callout-pill" hidden>护盾拦截 · 免伤害!</div>
             </div>
 
             <div class="control-panel">
