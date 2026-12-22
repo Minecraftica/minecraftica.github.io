@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-21T11:37:00Z",
+  "generatedAt": "2026-12-22T02:53:00Z",
   "organization": "Minecraftica",
   "mods": {
     "collapse": {
       "repo": "Minecraftica/structural-collapse",
       "modId": "minecraftica_collapse",
-      "tag": "v0.1.0-beta.2",
-      "version": "0.1.0-beta.2",
-      "releaseUrl": "https://github.com/Minecraftica/structural-collapse/releases/tag/v0.1.0-beta.2",
+      "tag": "v0.1.0-beta.3",
+      "version": "0.1.0-beta.3",
+      "releaseUrl": "https://github.com/Minecraftica/structural-collapse/releases/tag/v0.1.0-beta.3",
       "issuesUrl": "https://github.com/Minecraftica/structural-collapse/issues",
       "assets": {
         "1.20.1": {
-          "filename": "minecraftica_collapse-0.1.0-beta.2+mc1.20.1-forge-neoforge.jar",
-          "downloadUrl": "https://github.com/Minecraftica/structural-collapse/releases/download/v0.1.0-beta.2/minecraftica_collapse-0.1.0-beta.2%2Bmc1.20.1-forge-neoforge.jar",
-          "sizeBytes": 2474130,
-          "sha256": "cfc0a2b56836f393feaccd1141e856464a2724268f3e93533a576d1c1da8feaa",
+          "filename": "minecraftica_collapse-0.1.0-beta.3+mc1.20.1-forge-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/structural-collapse/releases/download/v0.1.0-beta.3/minecraftica_collapse-0.1.0-beta.3%2Bmc1.20.1-forge-neoforge.jar",
+          "sizeBytes": 2537524,
+          "sha256": "0b2f8af07149f5396e77018775a17cc19094bb6f83853e5cca4a596d37382d9f",
           "loader": "Forge 47.x / NeoForge 47.1.x",
           "java": "Java 17+"
         },
         "1.21.1": {
-          "filename": "minecraftica_collapse-0.1.0-beta.2+mc1.21.1-neoforge.jar",
-          "downloadUrl": "https://github.com/Minecraftica/structural-collapse/releases/download/v0.1.0-beta.2/minecraftica_collapse-0.1.0-beta.2%2Bmc1.21.1-neoforge.jar",
-          "sizeBytes": 2473566,
-          "sha256": "b0eccf1abd37f5faba291462e3ba1c9ec478044707dd35900eb21cc6d3089bfb",
+          "filename": "minecraftica_collapse-0.1.0-beta.3+mc1.21.1-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/structural-collapse/releases/download/v0.1.0-beta.3/minecraftica_collapse-0.1.0-beta.3%2Bmc1.21.1-neoforge.jar",
+          "sizeBytes": 2537376,
+          "sha256": "610466a0081995502bcda49cf4d85cd782a353b9821f7e6fb318ff3ecfe0a0b3",
           "loader": "NeoForge 21.1.x",
           "java": "Java 21+"
         }
@@ -31,38 +31,38 @@
     "zone_rules": {
       "repo": "Minecraftica/spatial-zone-rules",
       "modId": "minecraftica_zone_rules",
-      "tag": "v0.1.0-beta.3",
-      "version": "0.1.0-beta.3",
-      "releaseUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/tag/v0.1.0-beta.3",
+      "tag": "v0.1.0-beta.4",
+      "version": "0.1.0-beta.4",
+      "releaseUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/tag/v0.1.0-beta.4",
       "issuesUrl": "https://github.com/Minecraftica/spatial-zone-rules/issues",
       "assets": {
         "1.20.1": {
-          "filename": "minecraftica_zone_rules-0.1.0-beta.3+mc1.20.1-forge-neoforge.jar",
-          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.3/minecraftica_zone_rules-0.1.0-beta.3%2Bmc1.20.1-forge-neoforge.jar",
-          "sizeBytes": 2412359,
-          "sha256": "33fc4a7f3cb8805c21fefbdb2fa89c615cd264d5873d668106c06cdb8696a2f0",
+          "filename": "minecraftica_zone_rules-0.1.0-beta.4+mc1.20.1-forge-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.4/minecraftica_zone_rules-0.1.0-beta.4%2Bmc1.20.1-forge-neoforge.jar",
+          "sizeBytes": 2461528,
+          "sha256": "5b53bd2929b61fe8e87111340b2460ff3b30b9f2395f299c1e2b869e1e342a50",
           "datapackFilename": "example_zone_rules-mc1.20.1-datapack.zip",
-          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.3/example_zone_rules-mc1.20.1-datapack.zip",
+          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.4/example_zone_rules-mc1.20.1-datapack.zip",
           "loader": "Forge 47.x / NeoForge 47.1.x",
           "java": "Java 17+"
         },
         "1.21.1": {
-          "filename": "minecraftica_zone_rules-0.1.0-beta.3+mc1.21.1-neoforge.jar",
-          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.3/minecraftica_zone_rules-0.1.0-beta.3%2Bmc1.21.1-neoforge.jar",
-          "sizeBytes": 2387686,
-          "sha256": "727ebf195d3cec00df35b33cc7e936545eeac8e8ebd14b0cba60f08024591aa1",
+          "filename": "minecraftica_zone_rules-0.1.0-beta.4+mc1.21.1-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.4/minecraftica_zone_rules-0.1.0-beta.4%2Bmc1.21.1-neoforge.jar",
+          "sizeBytes": 2437003,
+          "sha256": "1dee3937a5a69c6b5a06a78b2eb918d42b442d2c4a73be859c164b583f1c4641",
           "datapackFilename": "example_zone_rules-mc1.21.1-datapack.zip",
-          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.3/example_zone_rules-mc1.21.1-datapack.zip",
+          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.4/example_zone_rules-mc1.21.1-datapack.zip",
           "loader": "NeoForge 21.1.x",
           "java": "Java 21+"
         },
         "26.3": {
-          "filename": "minecraftica_zone_rules-0.1.0-beta.3+mc26.3-neoforge.jar",
-          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.3/minecraftica_zone_rules-0.1.0-beta.3%2Bmc26.3-neoforge.jar",
-          "sizeBytes": 2373411,
-          "sha256": "7f3b60b4448cd86c2ebebca9a3b219d07adfc140e102ecd8ff794f0bafac12e4",
+          "filename": "minecraftica_zone_rules-0.1.0-beta.4+mc26.3-neoforge.jar",
+          "downloadUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.4/minecraftica_zone_rules-0.1.0-beta.4%2Bmc26.3-neoforge.jar",
+          "sizeBytes": 2422474,
+          "sha256": "2af1b7bbe63875ecceb50bf9d38edba9c9bceeb12aad803066562fad34938f7a",
           "datapackFilename": "example_zone_rules-mc26.3-datapack.zip",
-          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.3/example_zone_rules-mc26.3-datapack.zip",
+          "datapackUrl": "https://github.com/Minecraftica/spatial-zone-rules/releases/download/v0.1.0-beta.4/example_zone_rules-mc26.3-datapack.zip",
           "loader": "NeoForge 26.3.0.102+",
           "java": "Java 25"
         }
