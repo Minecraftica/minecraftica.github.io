@@ -6,10 +6,10 @@
   <meta name="page-type" content="software">
   <meta name="site-kind" content="gaming">
   <meta name="theme-color" content="#F7F5EE">
-  <title>Minecraftica — 零前置多版本 Minecraft 物理坍塌与空间规则展厅</title>
-  <meta name="description" content="Minecraftica 官方独立模组展厅与发行门户：Structural Collapse Engine（结构物理坍塌引擎）与 Spatial Zone Rules Engine（空间区域规则引擎），支持 MC 1.20.1 与 MC 1.21.1 零前置单 JAR 下载与在线互动体验。">
-  <meta property="og:title" content="Minecraftica — Minecraft 物理坍塌与空间规则互动展厅">
-  <meta property="og:description" content="零前置单 JAR，免 Kotlin for Forge，支持 MC 1.20.1 & 1.21.1。在线试玩物理混合光谱坍塌沙盒与方形/球形区域规则设计台。">
+  <title>Minecraftica — 零前置多版本 Minecraft 物理三件套模组展厅</title>
+  <meta name="description" content="Minecraftica 官方独立物理三件套模组展厅与发行门户：Structural Collapse Engine（结构物理坍塌引擎）、Spatial Zone Rules Engine（空间区域规则引擎）与 Spatial Gravity Fields Engine（空间引力场引擎），支持 MC 1.20.1 / 1.21.1 / 26.3 零前置单 JAR 下载与在线互动体验。">
+  <meta property="og:title" content="Minecraftica — Minecraft 物理坍塌、空间规则与引力场互动展厅">
+  <meta property="og:description" content="零前置单 JAR，免 Kotlin for Forge，支持 MC 1.20.1 / 1.21.1 / 26.3。在线试玩物理混合光谱坍塌沙盒与方形/球形空间规则设计台，下载全套物理三件套。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="media/tower-topple.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 29,9 16,16 3,9' fill='%2322C55E' stroke='%23182229' stroke-width='2'/%3E%3Cpolygon points='3,9 16,16 16,30 3,23' fill='%23F59E0B' stroke='%23182229' stroke-width='2'/%3E%3Cpolygon points='29,9 16,16 16,30 29,23' fill='%230EA5E9' stroke='%23182229' stroke-width='2'/%3E%3C/svg%3E">
@@ -34,6 +34,7 @@
         <a href="#downloads" data-i18n="nav.downloads">快速下载</a>
         <a href="#booth-collapse" data-i18n="nav.collapse">坍塌展台</a>
         <a href="#booth-zones" data-i18n="nav.zones">区域展台</a>
+        <a href="#booth-gravity" data-i18n="nav.gravity">引力展台</a>
         <a href="#compat" data-i18n="nav.compat">生态兼容</a>
       </nav>
 
@@ -54,9 +55,9 @@
             <span class="badge badge-stone" id="live-sync-badge" data-i18n="hero.badge_versions">MC 1.20.1 / 1.21.1 / 26.3 实测通过</span>
           </div>
 
-          <h1 data-i18n="hero.title">物理坍塌与空间规则，装进你的方块世界</h1>
+          <h1 data-i18n="hero.title">坍塌、区域规则与引力场，装进你的方块世界</h1>
           <p class="lead" data-i18n="hero.subtitle">
-            专为高生态版本打造的零前置独立模组：一边是承重求解、偏心倾倒、零指令勘测仪与蓝图一键复原；另一边是方形/球形局部空间规则、重力场与 RGB 氛围调色。放进 mods 文件夹即可开玩。
+            Minecraftica 物理三件套零前置独立模组：承重坍塌与零残块蓝图复原、26 类统一物理材质与方形/球形空间规则、以及纯 Java 空间引力场（失重/星环/倒立行走/浮空岛）。放进 mods 文件夹即可开玩。
           </p>
 
           <!-- Instant Download Desk -->
@@ -84,10 +85,10 @@
               <article class="mod-dl-card mod-dl-amber">
                 <div class="mod-dl-top">
                   <span class="mod-kicker">minecraftica_collapse</span>
-                  <span class="ver-chip" id="dl-collapse-ver">v0.1.0-beta.3</span>
+                  <span class="ver-chip" id="dl-collapse-ver">v0.1.0-beta.4</span>
                 </div>
                 <h2 class="mod-dl-title" data-i18n="mod.collapse.name">结构物理坍塌引擎</h2>
-                <p class="mod-dl-meta" id="dl-collapse-meta">2.42 MB · Java 17+ · 智能认楼 + 承重柱透视 + 编辑模式</p>
+                <p class="mod-dl-meta" id="dl-collapse-meta">2.42 MB · Java 17+ · 零残块复原 + 承重柱透视 + 统一 HUD</p>
                 <div class="mod-dl-actions">
                   <a class="btn btn-voxel-amber" id="dl-collapse-link" href="https://github.com/Minecraftica/structural-collapse/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.download_jar">下载单 JAR</a>
                   <button type="button" class="btn btn-voxel-ghost btn-sm" id="copy-collapse-sha" data-i18n="desk.copy_sha">复制 SHA-256</button>
@@ -99,14 +100,29 @@
               <article class="mod-dl-card mod-dl-sky">
                 <div class="mod-dl-top">
                   <span class="mod-kicker">minecraftica_zone_rules</span>
-                  <span class="ver-chip" id="dl-zones-ver">v0.1.0-beta.4</span>
+                  <span class="ver-chip" id="dl-zones-ver">v0.1.0-beta.5</span>
                 </div>
                 <h2 class="mod-dl-title" data-i18n="mod.zones.name">空间区域规则引擎</h2>
-                <p class="mod-dl-meta" id="dl-zones-meta">2.35 MB · Java 17+ · 通用编辑模式 + 方形默认 + RGB</p>
+                <p class="mod-dl-meta" id="dl-zones-meta">2.40 MB · Java 17+ · 物理材质 SSOT + 统一编辑 HUD + RGB</p>
                 <div class="mod-dl-actions">
                   <a class="btn btn-voxel-sky" id="dl-zones-link" href="https://github.com/Minecraftica/spatial-zone-rules/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.download_jar">下载单 JAR</a>
                   <button type="button" class="btn btn-voxel-ghost btn-sm" id="copy-zones-sha" data-i18n="desk.copy_sha">复制 SHA-256</button>
                   <a class="text-link" id="dl-zones-dp" href="https://github.com/Minecraftica/spatial-zone-rules/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.datapack">示例数据包 ↗</a>
+                </div>
+              </article>
+
+              <!-- Spatial Gravity Fields Card (Trilogy Spotlight Full-Row) -->
+              <article class="mod-dl-card mod-dl-emerald mod-dl-wide">
+                <div class="mod-dl-top">
+                  <span class="mod-kicker">minecraftica_antigravity · NEW</span>
+                  <span class="ver-chip" id="dl-gravity-ver">v0.1.0-beta.1</span>
+                </div>
+                <h2 class="mod-dl-title" data-i18n="mod.gravity.name">空间引力场引擎</h2>
+                <p class="mod-dl-meta" id="dl-gravity-meta">0.22 MB 纯 Java · Java 17+ · 四态引力场 + 接地浮空岛 + 施工编辑模式</p>
+                <div class="mod-dl-actions mod-dl-actions-inline">
+                  <a class="btn btn-voxel-emerald" id="dl-gravity-link" href="https://github.com/Minecraftica/spatial-gravity-fields/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.download_jar">下载单 JAR</a>
+                  <button type="button" class="btn btn-voxel-ghost btn-sm" id="copy-gravity-sha" data-i18n="desk.copy_sha">复制 SHA-256</button>
+                  <a class="text-link" id="rel-gravity-link" href="https://github.com/Minecraftica/spatial-gravity-fields/releases" target="_blank" rel="noopener noreferrer" data-i18n="desk.changelog">更新日志 ↗</a>
                 </div>
               </article>
             </div>
@@ -126,9 +142,9 @@
             </button>
             <div class="vitrine-thumbs" role="tablist" aria-label="Hero Showcase Shots">
               <button type="button" class="thumb-chip is-active" data-hero-idx="0" data-i18n="hero.tab1">高塔倾倒</button>
-              <button type="button" class="thumb-chip" data-hero-idx="1" data-i18n="hero.tab2">勘测仪 HUD</button>
+              <button type="button" class="thumb-chip" data-hero-idx="1" data-i18n="hero.tab2">引力场线框</button>
               <button type="button" class="thumb-chip" data-hero-idx="2" data-i18n="hero.tab3">区域 3D 线框</button>
-              <button type="button" class="thumb-chip" data-hero-idx="3" data-i18n="hero.tab4">内嵌 RGB 调色</button>
+              <button type="button" class="thumb-chip" data-hero-idx="3" data-i18n="hero.tab4">引力编辑模式</button>
             </div>
           </div>
 
@@ -360,12 +376,64 @@
       </div>
     </section>
 
+    <!-- SECTION 3B: EXHIBITION BOOTH 03 — SPATIAL GRAVITY FIELDS ENGINE -->
+    <section id="booth-gravity" class="section booth-meadow">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="booth-tag booth-tag-emerald" data-i18n="gravity.tag">展台 03 · SPATIAL GRAVITY FIELDS ENGINE</span>
+            <h2 data-i18n="gravity.heading">空间引力场、星环轨道与浮空岛引擎</h2>
+          </div>
+          <p class="section-note" data-i18n="gravity.desc">
+            MC 1.20.1 / 1.21.1 仅 ~234 KB 纯 Java 零前置单 JAR（同步支持 MC 26.3）。覆盖失重舱、天花板倒立行走、三维倾角星环引力井与接地锚定自动浮空岛，并可无缝联动区域规则物理材质目录。
+          </p>
+        </div>
+
+        <div class="gravity-showcase-grid">
+          <div class="gallery-panel plinth">
+            <div class="gallery-head-plain">
+              <strong data-i18n="gravity.gallery_title">MC 1.21.1 实机线框、2D 投影铭牌与黑曜石界面 (4)</strong>
+              <span data-i18n="zones.gallery_tip">点击任意画面放大查看</span>
+            </div>
+            <div class="gallery-mosaic gallery-mosaic-2x2" id="gravity-gallery">
+              <!-- Populated cleanly from real verified media -->
+            </div>
+          </div>
+
+          <div class="gravity-features-col">
+            <div class="mini-feature-grid mini-feature-2x2">
+              <div class="mini-card plinth">
+                <span class="mini-num">01</span>
+                <h3 data-i18n="gravity.f1_t">四态引力场与 6 组预设</h3>
+                <p data-i18n="gravity.f1_d">失重舱、升空竖井、天花板倒立行走（视角同步翻转）、三维倾角星环引力井与月球低重，红石随时开关。</p>
+              </div>
+              <div class="mini-card plinth">
+                <span class="mini-num">02</span>
+                <h3 data-i18n="gravity.f2_t">接地锚定浮空与可站立平台</h3>
+                <p data-i18n="gravity.f2_d">6 邻接 BFS 区分接地建筑与失锚浮岛，房子稳如泰山、浮岛自动升空；支持平置骑乘平台、箱子物品零损与落体冲击。</p>
+              </div>
+              <div class="mini-card plinth">
+                <span class="mini-num">03</span>
+                <h3 data-i18n="gravity.f3_t">智能调谐仪与施工编辑模式</h3>
+                <p data-i18n="gravity.f3_d">手持调谐仪 15 秒智能选岛并投射 2D 黑曜石块数铭牌；开启琥珀色施工编辑模式后放心搭浮空岛不乱飘。</p>
+              </div>
+              <div class="mini-card plinth">
+                <span class="mini-num">04</span>
+                <h3 data-i18n="gravity.f4_t">零前置 + 区域规则软联动</h3>
+                <p data-i18n="gravity.f4_d">单装零依赖且兼容旧版不崩溃；共装 Zone Rules beta.5 自动共享 26 类物理材质质量/锚定、L0 禁破坏与统一编辑 HUD。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 4: ECOSYSTEM COMPATIBILITY & ZERO-DEP INSTALL GUIDE -->
     <section id="compat" class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="booth-tag booth-tag-emerald" data-i18n="compat.tag">展台 03 · 实测生态兼容与路线图</span>
+            <span class="booth-tag booth-tag-emerald" data-i18n="compat.tag">展台 04 · 实测生态兼容与路线图</span>
             <h2 data-i18n="compat.heading">主流大包实测共载，零冲突安心开荒</h2>
           </div>
           <div class="filter-row" role="tablist" aria-label="Compatibility Filter">
@@ -431,6 +499,7 @@
         <a href="https://github.com/Minecraftica" target="_blank" rel="noopener noreferrer" data-i18n="footer.org">GitHub 组织</a>
         <a href="https://github.com/Minecraftica/structural-collapse/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issue_c">坍塌引擎反馈</a>
         <a href="https://github.com/Minecraftica/spatial-zone-rules/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issue_z">区域规则反馈</a>
+        <a href="https://github.com/Minecraftica/spatial-gravity-fields/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issue_g">引力场引擎反馈</a>
       </div>
     </div>
   </footer>

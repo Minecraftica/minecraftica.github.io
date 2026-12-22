@@ -8,23 +8,25 @@ const I18N = {
     "nav.downloads": "快速下载",
     "nav.collapse": "坍塌展台",
     "nav.zones": "区域展台",
+    "nav.gravity": "引力展台",
     "nav.compat": "生态兼容",
     "hero.badge_zerodep": "零前置单 JAR · 免装 Kotlin for Forge",
     "hero.badge_versions": "MC 1.20.1 / 1.21.1 / 26.3 实测通过",
-    "hero.title": "物理坍塌与空间规则，装进你的方块世界",
+    "hero.title": "坍塌、区域规则与引力场，装进你的方块世界",
     "hero.subtitle":
-      "专为高生态版本打造的零前置独立模组：一边是承重求解、偏心倾倒、零指令勘测仪与蓝图一键复原；另一边是方形/球形局部空间规则、重力场与 RGB 氛围调色。放进 mods 文件夹即可开玩。",
+      "Minecraftica 物理三件套零前置独立模组：承重坍塌与零残块蓝图复原、26 类统一物理材质与方形/球形空间规则、以及纯 Java 空间引力场（失重/星环/倒立行走/浮空岛）。放进 mods 文件夹即可开玩。",
     "desk.pick_version": "选择你的游戏版本",
     "mod.collapse.name": "结构物理坍塌引擎",
     "mod.zones.name": "空间区域规则引擎",
+    "mod.gravity.name": "空间引力场引擎",
     "desk.download_jar": "下载单 JAR",
     "desk.copy_sha": "复制 SHA-256",
     "desk.changelog": "更新日志 ↗",
     "desk.datapack": "示例数据包 ↗",
     "hero.tab1": "高塔倾倒",
-    "hero.tab2": "勘测仪 HUD",
+    "hero.tab2": "引力场线框",
     "hero.tab3": "区域 3D 线框",
-    "hero.tab4": "内嵌 RGB 调色",
+    "hero.tab4": "引力编辑模式",
     "ui.enlarge": "放大查看",
     "ui.close": "关闭",
     "fact.deps": "外部前置库",
@@ -79,7 +81,20 @@ const I18N = {
     "zones.l2_d": "纯 Java-ABI 扩展与休眠模块无损保留",
     "zones.l3_t": "连续羽化氛围与雾效",
     "zones.l3_d": "RGB 雾色、氛围粒子与跨边界丝滑过渡",
-    "compat.tag": "展台 03 · 实测生态兼容与路线图",
+    "gravity.tag": "展台 03 · SPATIAL GRAVITY FIELDS ENGINE",
+    "gravity.heading": "空间引力场、星环轨道与浮空岛引擎",
+    "gravity.desc":
+      "MC 1.20.1 / 1.21.1 仅 ~234 KB 纯 Java 零前置单 JAR（同步支持 MC 26.3）。覆盖失重舱、天花板倒立行走、三维倾角星环引力井与接地锚定自动浮空岛，并可无缝联动区域规则物理材质目录。",
+    "gravity.gallery_title": "MC 1.21.1 实机线框、2D 投影铭牌与黑曜石界面 (4)",
+    "gravity.f1_t": "四态引力场与 6 组预设",
+    "gravity.f1_d": "失重舱、升空竖井、天花板倒立行走（视角同步翻转）、三维倾角星环引力井与月球低重，红石随时开关。",
+    "gravity.f2_t": "接地锚定浮空与可站立平台",
+    "gravity.f2_d": "6 邻接 BFS 区分接地建筑与失锚浮岛，房子稳如泰山、浮岛自动升空；支持平置骑乘平台、箱子物品零损与落体冲击。",
+    "gravity.f3_t": "智能调谐仪与施工编辑模式",
+    "gravity.f3_d": "手持调谐仪 15 秒智能选岛并投射 2D 黑曜石块数铭牌；开启琥珀色施工编辑模式后放心搭浮空岛不乱飘。",
+    "gravity.f4_t": "零前置 + 区域规则软联动",
+    "gravity.f4_d": "单装零依赖且兼容旧版不崩溃；共装 Zone Rules beta.5 自动共享 26 类物理材质质量/锚定、L0 禁破坏与统一编辑 HUD。",
+    "compat.tag": "展台 04 · 实测生态兼容与路线图",
     "compat.heading": "主流大包实测共载，零冲突安心开荒",
     "compat.f_all": "全部 (12)",
     "compat.f_render": "渲染与光影",
@@ -91,7 +106,7 @@ const I18N = {
     "install.s2_t": "直接放进 mods/ 文件夹",
     "install.s2_d": "客户端与服务端同放单个 JAR，无需安装 Kotlin for Forge 或任何额外前置库。",
     "install.s3_t": "进游戏即刻上手",
-    "install.s3_d": "在创造栏拿「结构坍塌勘测仪」或「场景规则控制器 / 领域规则核心」，打开内置界面即可零指令体验。",
+    "install.s3_d": "在创造栏拿「结构坍塌勘测仪」「场景规则控制器 / 领域规则核心」或「引力场发生器 / 调谐仪」，打开内置界面即可零指令体验。",
     "fronts.title": "三大版本阵地分工",
     "fronts.v1201_t": "黄金整合包兼容阵地",
     "fronts.v1201_d": "零前置单 JAR，长期维护与 VS2 / Create 6 / Embeddium / Oculus 等高生态模组深度兼容。",
@@ -103,6 +118,7 @@ const I18N = {
     "footer.org": "GitHub 组织",
     "footer.issue_c": "坍塌引擎反馈",
     "footer.issue_z": "区域规则反馈",
+    "footer.issue_g": "引力场引擎反馈",
   },
   en: {
     skip: "Skip to main content",
@@ -110,23 +126,25 @@ const I18N = {
     "nav.downloads": "Downloads",
     "nav.collapse": "Collapse Booth",
     "nav.zones": "Zone Rules Booth",
+    "nav.gravity": "Gravity Booth",
     "nav.compat": "Compatibility",
     "hero.badge_zerodep": "Zero-Dep Single JAR · No Kotlin for Forge",
     "hero.badge_versions": "Verified on MC 1.20.1 / 1.21.1 / 26.3",
-    "hero.title": "Structural Collapse & Spatial Rules for Your Block World",
+    "hero.title": "Collapse, Spatial Rules & Gravity Fields for Your Block World",
     "hero.subtitle":
-      "Drop-in standalone mods built for high-ecosystem Minecraft versions: asymmetric toppling, zero-command surveyor console, and instant blueprint restore — paired with box/sphere spatial rule zones, gravity fields, and an inline RGB mood picker.",
+      "The Minecraftica Physics Trilogy — zero-dependency drop-in mods: structural collapse with spotless blueprint restore, 26-profile physical material & box/sphere zone rules, and pure-Java gravity fields (zero-G, orbital rings, ceiling walking & floating islands).",
     "desk.pick_version": "Choose Minecraft Version",
     "mod.collapse.name": "Structural Collapse Engine",
     "mod.zones.name": "Spatial Zone Rules Engine",
+    "mod.gravity.name": "Spatial Gravity Fields Engine",
     "desk.download_jar": "Download JAR",
     "desk.copy_sha": "Copy SHA-256",
     "desk.changelog": "Changelog ↗",
     "desk.datapack": "Datapack ↗",
     "hero.tab1": "Tower Topple",
-    "hero.tab2": "Surveyor HUD",
-    "hero.tab3": "3D Bounds",
-    "hero.tab4": "RGB Picker",
+    "hero.tab2": "Gravity Bounds",
+    "hero.tab3": "Zone 3D Bounds",
+    "hero.tab4": "Gravity Edit Mode",
     "ui.enlarge": "Enlarge",
     "ui.close": "Close",
     "fact.deps": "Library Dependencies",
@@ -181,7 +199,20 @@ const I18N = {
     "zones.l2_d": "Pure Java-ABI hooks with lossless dormant module preservation",
     "zones.l3_t": "Feathered Room Mood & Fog",
     "zones.l3_d": "Smoothly feathered RGB ambient fog colors and floating particles",
-    "compat.tag": "BOOTH 03 · VERIFIED COMPATIBILITY & ROADMAP",
+    "gravity.tag": "BOOTH 03 · SPATIAL GRAVITY FIELDS ENGINE",
+    "gravity.heading": "Spatial Gravity Fields, Star-Rings & Floating Islands",
+    "gravity.desc":
+      "Ultra-light ~234 KB pure-Java zero-dep single JAR on MC 1.20.1 / 1.21.1 (plus MC 26.3). Features zero-G cabins, ceiling walking, inclined 3D orbital wells, ground-anchored floating islands, and seamless Zone Rules beta.5 pairing.",
+    "gravity.gallery_title": "Live MC 1.21.1 Wireframes, 2D HUD Badges & Obsidian UI (4)",
+    "gravity.f1_t": "Four Gravity Modes & 6 Presets",
+    "gravity.f1_d": "Zero-G cabins, ascent shafts, upside-down ceiling walking with camera inversion, inclined 3D orbital star-rings, and lunar low-G.",
+    "gravity.f2_t": "Ground-Anchored Islands & Platforms",
+    "gravity.f2_d": "6-neighbor BFS keeps anchored homes rooted while lifting detached islands; supports rideable walkable platforms and 100% chest loot safety.",
+    "gravity.f3_t": "Smart Tuner & Construction Edit Mode",
+    "gravity.f3_d": "15s smart cluster preview with razor-sharp 2D Obsidian block-count badges, plus Construction Amber Edit Mode so floating islands never drift mid-build.",
+    "gravity.f4_t": "Zero-Dep + Zone Rules Synergy",
+    "gravity.f4_d": "Safe standalone fallback even beside older Zone Rules; paired with beta.5 it shares 26 physical materials, L0 protection, and one unified Edit HUD.",
+    "compat.tag": "BOOTH 04 · VERIFIED COMPATIBILITY & ROADMAP",
     "compat.heading": "Tested Side-by-Side With Popular Modpacks",
     "compat.f_all": "All (12)",
     "compat.f_render": "Rendering & Shaders",
@@ -193,7 +224,7 @@ const I18N = {
     "install.s2_t": "Drop Into mods/",
     "install.s2_d": "Place the single JAR on both client and server. No Kotlin for Forge or extra library mods required.",
     "install.s3_t": "Play Without Commands",
-    "install.s3_d": "Pick Collapse Surveyor or Scene Zone Controller / Domain Rule Core from Creative and configure everything visually.",
+    "install.s3_d": "Pick Collapse Surveyor, Scene Zone Controller / Domain Core, or Gravity Field Generator / Tuner from Creative and configure everything visually.",
     "fronts.title": "Three Maintenance Fronts",
     "fronts.v1201_t": "Golden Modpack Compat Front",
     "fronts.v1201_d": "Zero-dep single JARs maintained for deep interoperability with VS2, Create 6, Embeddium & Oculus.",
@@ -205,6 +236,7 @@ const I18N = {
     "footer.org": "GitHub Org",
     "footer.issue_c": "Collapse Issues",
     "footer.issue_z": "Zone Rules Issues",
+    "footer.issue_g": "Gravity Fields Issues",
   },
 };
 
@@ -215,9 +247,9 @@ const HERO_SHOTS = [
     en: "Tower Topple · MC 1.20.1 24-Mod Live",
   },
   {
-    src: "media/surveyor-hud-wireframes.png",
-    zh: "结构坍塌勘测仪 · 1:1 投影黑曜石 HUD 铭牌",
-    en: "Collapse Surveyor · Pixel-Snapped 2D Obsidian HUD Pills",
+    src: "media/gravity-world-wireframes.png",
+    zh: "空间引力场 · 激活场线框、智能选岛与 2D 投影黑曜石铭牌",
+    en: "Spatial Gravity Fields · Wireframes, Smart Selection & 2D HUD Badge",
   },
   {
     src: "media/zone-world-wireframes.png",
@@ -225,9 +257,9 @@ const HERO_SHOTS = [
     en: "Spatial Zone Rules · 3D Wireframes & Localized Badges",
   },
   {
-    src: "media/zone-rgb-picker.png",
-    zh: "空间区域规则 · 内嵌实时 RGB 调色器",
-    en: "Spatial Zone Rules · Interactive Inline RGB Picker",
+    src: "media/gravity-edit-mode.png",
+    zh: "空间引力场 · 琥珀色施工编辑模式与 2D 投影状态铭牌",
+    en: "Spatial Gravity Fields · Construction Amber Edit Mode & HUD",
   },
 ];
 
@@ -248,6 +280,13 @@ const ZONES_GALLERY = [
   { src: "media/zone-world-wireframes.png", zh: "场景规则控制器 & 领域规则核心 3D 线框实机", en: "Zone Controller & Domain Core 3D Wireframes" },
   { src: "media/zone-bounds-ui.png", zh: "空间与边界黑曜石配置界面（自定义滑条 + 形状切换）", en: "Obsidian Bounds Config UI (Custom Sliders & Shape Switch)" },
   { src: "media/zone-rgb-picker.png", zh: "内嵌交互式 RGB 调色器与 6 组精选色块", en: "Interactive Inline RGB Picker & 6 Preset Swatches" },
+];
+
+const GRAVITY_GALLERY = [
+  { src: "media/gravity-world-wireframes.png", zh: "引力场 3D 线框、智能选岛与 2D 投影黑曜石铭牌（MC 1.21.1）", en: "Gravity Field Wireframes, Smart Selection & 2D HUD Badge (MC 1.21.1)" },
+  { src: "media/gravity-edit-mode.png", zh: "琥珀色施工编辑模式：引力暂停、放心搭建浮空岛", en: "Construction Amber Edit Mode: Gravity Paused for Building" },
+  { src: "media/gravity-presets-ui.png", zh: "引力场发生器黑曜石界面 · 6 组一键预设与编辑开关（Scale 2）", en: "Obsidian Generator Config UI · 6 Presets & Edit Toggle (Scale 2)" },
+  { src: "media/gravity-tuning-ui.png", zh: "方块悬浮与精细物理调参 · 未保存 * 守卫（紧凑 Scale 3 427×240）", en: "Block Lift & Physics Tuning · Unsaved * Guard (Compact Scale 3)" },
 ];
 
 const COMPAT_MODS = [
@@ -312,6 +351,7 @@ function applyLanguage() {
   renderDownloadDesk();
   renderCollapseGallery();
   renderZonesGallery();
+  renderGravityGallery();
   renderCompatGrid();
   updateCollapseReadout();
   updateZoneUI();
@@ -332,6 +372,7 @@ async function hydrateFromGitHub() {
   const repos = [
     ["collapse", "Minecraftica/structural-collapse"],
     ["zone_rules", "Minecraftica/spatial-zone-rules"],
+    ["gravity_fields", "Minecraftica/spatial-gravity-fields"],
   ];
   let syncedAny = false;
   await Promise.all(repos.map(async ([key, repo]) => {
@@ -421,8 +462,21 @@ function renderDownloadDesk() {
   $("#dl-zones-link").href = zrA.downloadUrl;
   $("#dl-zones-dp").href = zrA.datapackUrl || zr.releaseUrl;
   $("#dl-zones-meta").textContent = state.lang === "en"
-    ? `${formatMB(zrA.sizeBytes)} · ${zrA.java} · Box/Sphere + RGB`
-    : `${formatMB(zrA.sizeBytes)} · ${zrA.java} · 方形默认 + RGB 调色`;
+    ? `${formatMB(zrA.sizeBytes)} · ${zrA.java} · Material SSOT + Unified HUD`
+    : `${formatMB(zrA.sizeBytes)} · ${zrA.java} · 物理材质 SSOT + 统一编辑 HUD`;
+
+  const gf = state.manifest.mods.gravity_fields;
+  const gfA = gf && gf.assets[mc];
+  if (gf && gfA) {
+    $("#dl-gravity-ver").textContent = gf.tag;
+    $("#dl-gravity-link").href = gfA.downloadUrl;
+    $("#rel-gravity-link").href = gf.releaseUrl;
+    const pureTagEn = mc === "26.3" ? "Zero-Dep" : "Pure Java";
+    const pureTagZh = mc === "26.3" ? "零前置" : "纯 Java";
+    $("#dl-gravity-meta").textContent = state.lang === "en"
+      ? `${formatMB(gfA.sizeBytes)} ${pureTagEn} · ${gfA.java} · 4 Gravity Modes + Floating Islands + Edit Mode`
+      : `${formatMB(gfA.sizeBytes)} ${pureTagZh} · ${gfA.java} · 四态引力场 + 接地浮空岛 + 施工编辑模式`;
+  }
 }
 
 async function copySha(modKey) {
@@ -481,6 +535,10 @@ function renderCollapseGallery() {
 
 function renderZonesGallery() {
   renderGalleryInto($("#zones-gallery"), ZONES_GALLERY);
+}
+
+function renderGravityGallery() {
+  renderGalleryInto($("#gravity-gallery"), GRAVITY_GALLERY);
 }
 
 function openLightbox(items, idx) {
@@ -721,6 +779,8 @@ function bindEvents() {
   });
   $("#copy-collapse-sha").addEventListener("click", () => copySha("collapse"));
   $("#copy-zones-sha").addEventListener("click", () => copySha("zone_rules"));
+  const gfShaBtn = $("#copy-gravity-sha");
+  if (gfShaBtn) gfShaBtn.addEventListener("click", () => copySha("gravity_fields"));
 
   $$("[data-hero-idx]").forEach((btn) => {
     btn.addEventListener("click", () => {
